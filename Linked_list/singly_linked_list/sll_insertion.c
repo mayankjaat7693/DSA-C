@@ -1,0 +1,154 @@
+// " Name : Mayank Jaat
+//   date : 15-july-26
+//   assignment : insert at beginning,end or position in singly linked list.
+#include<stdio.h>
+#include<stdlib.h>
+void clear_stdin_buffer()
+{
+while(getchar()!='\n');
+}
+
+typedef struct singly_linked_list_node 
+{
+int num;
+struct singly_linked_list_node *next;
+}node;
+
+node *top;                        //global pointer of struct singly_liked_list_node
+
+void add_at_beginning(int num)           //function for add at beginning
+{
+node *t;                           //typedef struct singly_linked_list_node
+t=(node *)malloc(sizeof(node));   //memory allocation to node type structure 
+t->num=num;
+t->next=top;
+top=t;
+}
+
+void insert_at_end(int num)            //function for insert at end
+{
+node *t,*j;
+t=(node *)malloc(sizeof(node));
+t->num=num;
+t->next=NULL;
+if(top==NULL)
+{
+top=t;
+return;
+}
+j=top;
+while(j->next!=NULL)
+{
+j=j->next;
+}
+j->next=t;
+}
+
+void insert_at_position(int pos,int num)                     //insert at position
+{
+node *t,*p1,*p2;
+int x;
+t=(node *)malloc(sizeof(node));
+t->num=num;
+t->next=NULL;
+if(top==NULL)
+{
+top=t;
+return;
+}
+p1=top;
+x=0;
+while(p1!=NULL && x<pos)
+{
+p2=p1;
+p1=p1->next;
+++x;
+}
+if(p1==NULL)               //add at end
+{
+p2->next=t;
+return;
+}
+if(p1==top)              //add at beginning
+{
+t->next=top;
+top=t;
+return;
+}
+p2->next=t;               //add at any position
+t->next=p1;
+}
+
+void print_for_check()       //this is print and see data where add
+{
+node *t;
+if(top==NULL)return;
+for(t=top;t!=NULL;t=t->next)printf("%d\n\n",t->num);
+}
+
+void clear_sll()                       //clear singly linked list
+{
+node *t;
+while(top!=NULL)
+{
+t=top;
+top=top->next;
+free(t);
+}
+}
+
+
+int main()
+{
+int pos;
+int num;
+int choice;
+
+top=NULL;
+
+while(1)
+{
+printf("1.add at beginning\n");
+printf("2.insert at end\n");
+printf("3.insert at position\n");
+printf("4.print for check\n");
+printf("5.exit\n");
+printf("Enter your choice: ");
+scanf("%d",&choice);
+clear_stdin_buffer();
+if(choice==1)
+{
+printf("Enter a number: ");
+scanf("%d",&num);
+clear_stdin_buffer();
+add_at_beginning(num);          //call function for add at beginning
+}else if(choice==2)
+{
+printf("Enter a number: ");
+scanf("%d",&num);
+clear_stdin_buffer();
+insert_at_end(num);            //call function for add at end
+}else if(choice==3)
+{
+printf("Enter a position: ");
+scanf("%d",&pos);
+clear_stdin_buffer();
+printf("Enter a number: ");
+scanf("%d",&num);
+clear_stdin_buffer();
+insert_at_position(pos,num);           //call fuction for add at position
+}else if(choice==4)
+{
+print_for_check();
+}else if(choice==5)
+{
+clear_sll();                   //call fuction for clear data
+break;
+}else
+{
+printf("Invalid choice!!!");
+continue;
+}
+}
+return 0;
+}
